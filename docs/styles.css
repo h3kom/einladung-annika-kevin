@@ -216,26 +216,25 @@ em { font-style: italic; }
 
 /* ---------- Ablauf ---------- */
 .timeline { list-style: none; padding: 0; margin: 20px auto 0; max-width: 420px; position: relative; }
-.timeline::before {
+.timeline li { position: relative; padding: 0 0 46px; }
+.timeline li:not(:last-child)::after {
   content: "";
   position: absolute;
-  left: 50%; top: 8px; bottom: 30px;
+  left: 50%; bottom: 8px; height: 28px;
   border-left: 1px solid var(--gold-soft);
 }
-.timeline li { position: relative; padding: 0 0 34px; background: none; }
 .timeline__dot {
   display: block;
   width: 13px; height: 13px;
   margin: 0 auto 10px;
   border-radius: 50%;
-  background: var(--cream);
+  background: transparent;
   border: 1px solid var(--gold);
-  box-shadow: 0 0 0 5px var(--cream);
   position: relative;
 }
-.timeline time { display: block; font-size: .95rem; letter-spacing: .2em; text-transform: uppercase; color: var(--gold); background: var(--cream); position: relative; }
-.timeline h3 { font-family: var(--script); font-size: 2.2rem; color: var(--rose); line-height: 1.2; background: var(--cream); position: relative; }
-.timeline p { margin: 0; color: var(--muted); background: var(--cream); position: relative; display: inline-block; padding: 0 8px; }
+.timeline time { display: block; font-size: .95rem; letter-spacing: .2em; text-transform: uppercase; color: var(--gold); position: relative; }
+.timeline h3 { font-family: var(--script); font-size: 2.2rem; color: var(--rose); line-height: 1.2; position: relative; }
+.timeline p { margin: 0; color: var(--muted); position: relative; display: inline-block; padding: 0 8px; }
 
 .timeline p.timeline__note {
   display: block; margin: 8px auto 0; max-width: 340px; padding: 6px 14px;
