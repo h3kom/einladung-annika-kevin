@@ -210,3 +210,18 @@
     form.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
   });
 })();
+
+// Navigationsleiste: aktiven Abschnitt markieren
+(() => {
+  const links = [...document.querySelectorAll(".tabbar a")];
+  const map = new Map(links.map((a) => [a.getAttribute("href").slice(1), a]));
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (!e.isIntersecting) return;
+      links.forEach((a) => a.classList.remove("is-active"));
+      const a = map.get(e.target.id);
+      if (a) a.classList.add("is-active");
+    });
+  }, { rootMargin: "-45% 0px -50% 0px" });
+  map.forEach((_, id) => { const el = document.getElementById(id); if (el) io.observe(el); });
+})();
