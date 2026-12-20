@@ -78,7 +78,7 @@
   /* ---------- Kalender ---------- */
   const EVENT = {
     title: "Hochzeit Annika & Kevin",
-    start: "20270703T133000Z", // 15:30 Uhr deutscher Zeit
+    start: "20270703T130000Z", // 15:00 Uhr deutscher Zeit
     end: "20270704T000000Z",
     location: "Dorfstraße 56, 21640 Neuenkirchen (Altes Land)",
     details: "Wir freuen uns auf euch! " + location.origin + location.pathname,
