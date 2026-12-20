@@ -207,19 +207,14 @@ em { font-style: italic; }
   outline-offset: -8px;
 }
 
-/* ---------- Unsere Geschichte ---------- */
-.story { max-width: 900px; }
-.story__item { margin: 10px 0 40px; display: grid; gap: 4px; justify-items: center; }
-.story__item img { width: min(640px, 100%); height: auto; display: block; }
-.story__item figcaption { max-width: 460px; color: var(--muted); font-size: 1.15rem; }
-.story__script { display: block; font-family: var(--script); font-size: 2.6rem; color: var(--rose); line-height: 1.2; }
-.story__dog img { width: min(360px, 80%); }
-@media (min-width: 820px) {
-  .story__item { grid-template-columns: 1.4fr 1fr; align-items: center; justify-items: start; text-align: left; gap: 30px; }
-  .story__item--alt { grid-template-columns: 1fr 1.4fr; }
-  .story__item--alt img { order: 2; }
-  .story__dog { grid-template-columns: 1fr 1fr; }
-}
+/* ---------- Fotos abwechselnd links und rechts ---------- */
+.photo { margin: 20px auto 0; max-width: 1100px; padding: 0 16px; display: flex; }
+.photo--left { justify-content: flex-start; }
+.photo--right { justify-content: flex-end; }
+.photo img { width: min(600px, 82%); height: auto; display: block; }
+.photo--left img { transform: rotate(-1.5deg); }
+.photo--right img { transform: rotate(1.5deg); }
+.photo img[src*="ringtraeger"] { width: min(380px, 62%); }
 
 /* ---------- Ablauf ---------- */
 .timeline { list-style: none; padding: 0; margin: 20px auto 0; max-width: 420px; position: relative; }
