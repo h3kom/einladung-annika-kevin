@@ -1,0 +1,20 @@
+name = "hochzeit-rsvp"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+
+[vars]
+# Seiten, die die API benutzen dürfen (kommagetrennt)
+ALLOWED_ORIGINS = "https://h3kom.github.io,http://localhost:8080"
+
+
+
+[[d1_databases]]
+binding = "DB"
+database_name = "hochzeit-rsvp"
+database_id = "26e24e62-d852-48f0-b621-e4349166d314"
+
+# Secrets (im Cloudflare-Dashboard unter Worker > Einstellungen > Variablen):
+#   ADMIN_PASSWORD  Passwort für die Übersichtsseite
+#   BREVO_API_KEY   API-Key aus Brevo (SMTP & API > API-Schlüssel)
+#   NOTIFY_EMAIL    Empfänger der Rückmeldungen
+#   MAIL_FROM       in Brevo bestätigte Absenderadresse

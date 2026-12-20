@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Annika &amp; Kevin · 03.07.2027</title>
+  <meta name="description" content="Einladung zur Hochzeit von Annika und Kevin am 3. Juli 2027 im Alten Land.">
+  <meta name="robots" content="noindex">
+  <meta property="og:title" content="Annika &amp; Kevin heiraten 💍">
+  <meta property="og:description" content="Wir feiern am 3. Juli 2027 und möchten, dass du dabei bist. Öffne deine Einladung!">
+  <meta name="theme-color" content="#f7efe6">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💌</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Parisienne&family=Quicksand:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- ============ Digitaler Briefumschlag ============ -->
+  <div class="envelope-screen" id="envelopeScreen">
+    <p class="envelope-to">Eine Einladung für dich</p>
+    <button class="envelope" id="envelope" aria-label="Einladung öffnen">
+      <span class="envelope__back"></span>
+      <span class="envelope__letter">
+        <span class="envelope__letter-names">Annika &amp; Kevin</span>
+      </span>
+      <span class="envelope__front"></span>
+      <span class="envelope__flap"></span>
+      <span class="envelope__seal">A&amp;K</span>
+    </button>
+    <p class="envelope-hint">Tippe zum Öffnen ♡</p>
+  </div>
+
+  <div class="hearts" aria-hidden="true" id="hearts"></div>
+
+  <main class="page" id="page">
+
+    <!-- ============ Start ============ -->
+    <header class="hero section">
+      <svg class="floral floral--tl" viewBox="0 0 200 200" aria-hidden="true"><use href="#sprig"/></svg>
+      <svg class="floral floral--br" viewBox="0 0 200 200" aria-hidden="true"><use href="#sprig"/></svg>
+
+      <p class="eyebrow">Wir heiraten</p>
+      <h1 class="names">
+        <span>Annika</span>
+        <span class="amp">&amp;</span>
+        <span>Kevin</span>
+      </h1>
+      <p class="hero-date">Samstag, 3. Juli 2027</p>
+      <p class="hero-place">Neuenkirchen · Altes Land</p>
+
+      <div class="countdown" id="countdown" data-date="2027-07-03T15:30:00+02:00" aria-live="off">
+        <div><strong data-unit="days">–</strong><span>Tage</span></div>
+        <div><strong data-unit="hours">–</strong><span>Stunden</span></div>
+        <div><strong data-unit="minutes">–</strong><span>Minuten</span></div>
+        <div><strong data-unit="seconds">–</strong><span>Sekunden</span></div>
+      </div>
+
+      <div class="hero-actions">
+        <a class="btn" href="#rsvp">Zu- oder absagen</a>
+        <a class="btn btn--ghost" href="#kalender">In den Kalender</a>
+      </div>
+    </header>
+
+    <!-- ============ Einladungstext ============ -->
+    <section class="section intro">
+      <div class="card">
+        <h2>Ihr Lieben,</h2>
+        <!-- ✏️ Einladungstext: kann später durch euren eigenen Text ersetzt werden -->
+        <p>
+          wir sagen <em>Ja</em> und wollen diesen besonderen Tag mit den Menschen feiern,
+          die uns am meisten bedeuten. Es wäre wunderschön, wenn ihr mit uns lacht,
+          anstoßt und bis in die Nacht tanzt.
+        </p>
+        <p class="signature">Annika &amp; Kevin</p>
+      </div>
+    </section>
+
+    <!-- ============ Tagesablauf ============ -->
+    <section class="section" id="ablauf">
+      <h2 class="section-title">Der Tag</h2>
+      <!-- ✏️ Tagesablauf ergänzen, sobald er feststeht -->
+      <ol class="timeline">
+        <li>
+          <span class="timeline__icon" aria-hidden="true">🥂</span>
+          <time>15:30 Uhr</time>
+          <h3>Ankommen &amp; Anstoßen</h3>
+          <p>Wir freuen uns, euch zu begrüßen.</p>
+        </li>
+        <li>
+          <span class="timeline__icon" aria-hidden="true">🍽️</span>
+          <time>Am Abend</time>
+          <h3>Essen &amp; Feiern</h3>
+          <p>Gutes Essen, schöne Momente und viel Liebe.</p>
+        </li>
+        <li>
+          <span class="timeline__icon" aria-hidden="true">💃</span>
+          <time>Bis in die Nacht</time>
+          <h3>Tanzen</h3>
+          <p>Den genauen Ablauf verraten wir euch bald.</p>
+        </li>
+      </ol>
+    </section>
+
+    <!-- ============ Ort ============ -->
+    <section class="section" id="ort">
+      <h2 class="section-title">Wo wir feiern</h2>
+      <div class="card location">
+        <p class="location__address">Dorfstraße 56<br>21640 Neuenkirchen (Altes Land)</p>
+        <p class="small">🚗 Parkplätze gibt es direkt auf dem Gelände.</p>
+        <a class="btn btn--ghost" target="_blank" rel="noopener"
+           href="https://www.google.com/maps/search/?api=1&query=Dorfstra%C3%9Fe+56+21640+Neuenkirchen">
+          Route planen ↗
+        </a>
+      </div>
+    </section>
+
+    <!-- ============ Zusage ============ -->
+    <section class="section" id="rsvp">
+      <h2 class="section-title">Seid ihr dabei?</h2>
+      <p class="section-sub">Bitte gebt uns bis zum <strong>1. Mai 2027</strong> Bescheid.</p>
+
+      <form class="card rsvp" id="rsvpForm" novalidate>
+        <div class="field">
+          <label for="name">Dein Name</label>
+          <input id="name" name="name" type="text" autocomplete="name" required maxlength="150" placeholder="Vor- und Nachname">
+          <span class="small">Ihr kommt zu zweit oder mit Kindern? Tragt gern alle Namen ein.</span>
+        </div>
+        <fieldset class="field choice">
+          <legend>Kommst du?</legend>
+          <label class="pill"><input type="radio" name="attending" value="yes" required><span>🥰 Ja, ich bin dabei!</span></label>
+          <label class="pill pill--no"><input type="radio" name="attending" value="no"><span>😢 Leider nein</span></label>
+        </fieldset>
+        <div class="hp" aria-hidden="true"><label>Bitte leer lassen <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+        <p class="form-error" id="formError" role="alert" hidden></p>
+        <button class="btn btn--wide" type="submit" id="submitBtn">Antwort senden 💌</button>
+      </form>
+
+      <div class="card thanks" id="thanks" hidden tabindex="-1">
+        <div class="thanks__emoji" id="thanksEmoji">🎉</div>
+        <h3 id="thanksTitle">Danke!</h3>
+        <p id="thanksText"></p>
+        <button class="btn btn--ghost" type="button" id="againBtn">Antwort ändern</button>
+      </div>
+    </section>
+
+    <!-- ============ Kalender ============ -->
+    <section class="section" id="kalender">
+      <h2 class="section-title">Save the Date</h2>
+      <div class="card calendar">
+        <div class="calendar__date" aria-hidden="true">
+          <span class="calendar__month">Juli</span>
+          <span class="calendar__day">3</span>
+          <span class="calendar__year">2027</span>
+        </div>
+        <p>Tragt euch den Tag gleich ein, damit nichts dazwischenkommt.</p>
+        <div class="hero-actions">
+          <button class="btn" type="button" id="icsBtn">Apple / Outlook</button>
+          <a class="btn btn--ghost" id="gcalBtn" target="_blank" rel="noopener" href="#">Google Kalender ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Trauzeugen ============ -->
+    <section class="section" id="trauzeugen">
+      <h2 class="section-title">Unsere Trauzeugen</h2>
+      <p class="section-sub">Fragen, Ideen oder eine Überraschung geplant?<br>Emma und Robert helfen euch gern.</p>
+      <div class="witnesses">
+        <!-- ✏️ Optional: Foto statt Initialen, kurzer Text, Kontakt -->
+        <article class="card witness">
+          <div class="witness__avatar" aria-hidden="true">E</div>
+          <h3>Emma Erdmann</h3>
+          <p class="small">Trauzeugin</p>
+        </article>
+        <article class="card witness">
+          <div class="witness__avatar witness__avatar--sage" aria-hidden="true">R</div>
+          <h3>Robert Bösling</h3>
+          <p class="small">Trauzeuge</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ Gut zu wissen ============ -->
+    <section class="section" id="faq">
+      <h2 class="section-title">Gut zu wissen</h2>
+      <div class="faq">
+        <details>
+          <summary>Gibt es einen Dresscode?</summary>
+          <p>Ja: festlich. Wir freuen uns, wenn ihr euch mit uns schick macht.</p>
+        </details>
+        <details>
+          <summary>Was wünscht ihr euch?</summary>
+          <p>
+            Das schönste Geschenk ist, dass ihr diesen Tag mit uns feiert.
+            Wer uns darüber hinaus etwas mitgeben möchte: Wir haben noch viele Pläne für unsere
+            gemeinsame Zukunft und freuen uns über einen Beitrag für unser Zukunfts-Sparschwein. 🐷💕
+          </p>
+        </details>
+        <details>
+          <summary>Dürfen Kinder mitkommen?</summary>
+          <p>Unsere Nichten und Neffen sind herzlich eingeladen und stehen schon auf der Gästeliste.</p>
+        </details>
+        <details>
+          <summary>Wo kann ich parken?</summary>
+          <p>Direkt auf dem Gelände gibt es genug Parkplätze.</p>
+        </details>
+        <details>
+          <summary>Wo kann ich übernachten?</summary>
+          <p>Tipps zu Übernachtungen in der Nähe folgen bald hier.</p>
+        </details>
+        <details>
+          <summary>Wen kann ich bei Fragen erreichen?</summary>
+          <p>Unsere Trauzeugen Emma Erdmann und Robert Bösling sind gern für euch da.</p>
+        </details>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <p class="footer-names">Annika &amp; Kevin</p>
+      <p>03.07.2027 · Wir freuen uns auf euch ♡</p>
+    </footer>
+  </main>
+
+  <!-- Blumenzweig in Salbei und Rosé -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <g id="sprig">
+        <path d="M20 180 C60 140 90 100 170 30" fill="none" stroke="#9bb39a" stroke-width="3" stroke-linecap="round"/>
+        <ellipse cx="60" cy="140" rx="18" ry="8" transform="rotate(-50 60 140)" fill="#b7c9b4"/>
+        <ellipse cx="78" cy="132" rx="18" ry="8" transform="rotate(20 78 132)" fill="#a9bfa6"/>
+        <ellipse cx="95" cy="100" rx="18" ry="8" transform="rotate(-55 95 100)" fill="#b7c9b4"/>
+        <ellipse cx="115" cy="95" rx="18" ry="8" transform="rotate(15 115 95)" fill="#a9bfa6"/>
+        <ellipse cx="130" cy="65" rx="16" ry="7" transform="rotate(-60 130 65)" fill="#b7c9b4"/>
+        <g transform="translate(170 30)">
+          <circle r="12" fill="#f2c4c8"/><circle cx="10" cy="-6" r="10" fill="#efb3b9"/>
+          <circle cx="-8" cy="-9" r="10" fill="#f6d2d4"/><circle cx="4" cy="10" r="9" fill="#efb3b9"/>
+          <circle r="5" fill="#e79aa3"/>
+        </g>
+        <g transform="translate(40 158) scale(.7)">
+          <circle r="12" fill="#f6d2d4"/><circle cx="10" cy="-6" r="10" fill="#f2c4c8"/>
+          <circle cx="-8" cy="-9" r="10" fill="#efb3b9"/><circle r="5" fill="#e79aa3"/>
+        </g>
+      </g>
+    </defs>
+  </svg>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

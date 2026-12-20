@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Übersicht · Annika &amp; Kevin</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📋</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Parisienne&family=Quicksand:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .admin-head { text-align: center; padding: 40px 0 10px; }
+    .admin-head h1 { font-family: var(--script); font-weight: 400; color: var(--rose); font-size: clamp(2.4rem, 7vw, 3.4rem); margin: 0; }
+    .muted { color: var(--muted); }
+    .login { max-width: 420px; margin: 30px auto; display: grid; gap: 14px; }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 24px 0; }
+    .stat { background: var(--paper); border: 1px solid var(--line); border-radius: 16px; padding: 16px 8px; text-align: center; box-shadow: var(--shadow); }
+    .stat strong { display: block; font-family: var(--serif); font-size: 2.2rem; color: var(--rose); line-height: 1.1; }
+    .stat span { font-size: .75rem; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+    .toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+    .chips { display: flex; gap: 8px; flex-wrap: wrap; }
+    .chips button { font: 500 .9rem var(--sans); border: 1.5px solid var(--line); background: #fff; color: var(--ink); border-radius: 999px; padding: 6px 14px; cursor: pointer; }
+    .chips button[aria-pressed="true"] { border-color: var(--blush-deep); background: #fdeef0; color: var(--rose); }
+    .list { background: var(--paper); border: 1px solid var(--line); border-radius: 18px; box-shadow: var(--shadow); overflow: hidden; }
+    .row { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; padding: 12px 18px; border-bottom: 1px solid var(--line); align-items: center; }
+    .row:last-child { border-bottom: 0; }
+    .row__name { font-family: var(--serif); font-size: 1.25rem; font-weight: 600; }
+    .row__time { grid-column: 1 / -1; font-size: .8rem; color: var(--muted); }
+    .tag { display: inline-block; border-radius: 999px; padding: 3px 12px; font-size: .85rem; font-weight: 600; white-space: nowrap; }
+    .tag--yes { background: #e6efe2; color: var(--sage-deep); }
+    .tag--no { background: #fdecee; color: #a2434f; }
+    .empty { text-align: center; padding: 30px; color: var(--muted); }
+    .btn-small { padding: 8px 18px; font-size: .9rem; }
+    .note { font-size: .85rem; color: var(--muted); text-align: center; margin-top: 14px; }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="admin-head">
+      <h1>Übersicht</h1>
+      <p class="muted">Alle Rückmeldungen auf einen Blick</p>
+    </header>
+
+    <form class="card login" id="login">
+      <div class="field">
+        <label for="pw">Passwort</label>
+        <input id="pw" type="password" autocomplete="current-password" required>
+      </div>
+      <p class="form-error" id="loginError" role="alert" hidden></p>
+      <button class="btn btn--wide" type="submit">Anzeigen</button>
+    </form>
+
+    <section id="dashboard" hidden>
+      <div class="stats">
+        <div class="stat"><strong id="sYes">0</strong><span>Zusagen</span></div>
+        <div class="stat"><strong id="sNo">0</strong><span>Absagen</span></div>
+        <div class="stat"><strong id="sAll">0</strong><span>Antworten</span></div>
+      </div>
+
+      <div class="toolbar">
+        <div class="chips" role="group" aria-label="Filter">
+          <button type="button" data-filter="all" aria-pressed="true">Alle</button>
+          <button type="button" data-filter="yes" aria-pressed="false">Zusagen</button>
+          <button type="button" data-filter="no" aria-pressed="false">Absagen</button>
+        </div>
+        <div class="chips">
+          <button type="button" id="reload">Aktualisieren</button>
+          <button type="button" id="csv">CSV herunterladen</button>
+        </div>
+      </div>
+
+      <div class="list" id="list"></div>
+      <p class="note">Hat jemand mehrmals geantwortet, zählt die neueste Antwort.</p>
+    </section>
+  </main>
+
+  <script src="config.js"></script>
+  <script>
+  (() => {
+    const API = (window.RSVP_API || "").replace(/\/$/, "");
+    const $ = (id) => document.getElementById(id);
+    let all = [];
+    let latest = [];
+    let filter = "all";
+    let pw = sessionStorage.getItem("rsvp_pw") || "";
+
+    const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    const when = (iso) => new Date(iso.replace(" ", "T") + "Z").toLocaleString("de-DE", { dateStyle: "medium", timeStyle: "short" });
+    const key = (n) => n.toLocaleLowerCase("de").replace(/\s+/g, " ").trim();
+
+    async function load() {
+      const res = await fetch(API + "/rsvps", { headers: { Authorization: "Bearer " + pw } });
+      const out = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(out.error || "Laden fehlgeschlagen.");
+      all = out.rsvps; // neueste zuerst
+      const seen = new Set();
+      latest = all.filter((r) => (seen.has(key(r.name)) ? false : seen.add(key(r.name))));
+      render();
+    }
+
+    function render() {
+      $("sYes").textContent = latest.filter((r) => r.attending).length;
+      $("sNo").textContent = latest.filter((r) => !r.attending).length;
+      $("sAll").textContent = latest.length;
+      const rows = latest.filter((r) => filter === "all" || (filter === "yes") === r.attending);
+      $("list").innerHTML = rows.length ? rows.map((r) => `
+        <div class="row">
+          <span class="row__name">${esc(r.name)}</span>
+          <span class="tag ${r.attending ? "tag--yes" : "tag--no"}">${r.attending ? "kommt" : "kommt nicht"}</span>
+          <span class="row__time">${when(r.created_at)}</span>
+        </div>`).join("") : '<div class="empty">Noch keine Rückmeldungen ♡</div>';
+    }
+
+    async function login(e) {
+      e && e.preventDefault();
+      $("loginError").hidden = true;
+      try {
+        await load();
+        sessionStorage.setItem("rsvp_pw", pw);
+        $("login").hidden = true;
+        $("dashboard").hidden = false;
+      } catch (err) {
+        sessionStorage.removeItem("rsvp_pw");
+        $("loginError").textContent = err instanceof TypeError ? "Keine Verbindung." : err.message;
+        $("loginError").hidden = false;
+      }
+    }
+
+    $("login").addEventListener("submit", (e) => { pw = $("pw").value; login(e); });
+    $("reload").addEventListener("click", () => load().catch(() => {}));
+    document.querySelectorAll("[data-filter]").forEach((b) => b.addEventListener("click", () => {
+      filter = b.dataset.filter;
+      document.querySelectorAll("[data-filter]").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+      render();
+    }));
+    $("csv").addEventListener("click", () => {
+      const cell = (v) => `"${String(v ?? "").replace(/"/g, '""')}"`;
+      const lines = [["Name", "Antwort", "Zeitpunkt"].map(cell).join(";")]
+        .concat(latest.map((r) => [r.name, r.attending ? "kommt" : "kommt nicht", when(r.created_at)].map(cell).join(";")));
+      const url = URL.createObjectURL(new Blob(["\ufeff" + lines.join("\r\n")], { type: "text/csv;charset=utf-8" }));
+      const a = Object.assign(document.createElement("a"), { href: url, download: "rueckmeldungen.csv" });
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    });
+
+    if (pw) login();
+  })();
+  </script>
+</body>
+</html>
