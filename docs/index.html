@@ -27,12 +27,40 @@
     <button class="envelope" id="envelope" aria-label="Einladung öffnen">
       <span class="envelope__back"></span>
       <span class="envelope__letter">
-        <span class="envelope__letter-small">Save the Date</span>
+        <span class="envelope__letter-small">3.7.2027</span>
         <span class="envelope__letter-names">Annika &amp; Kevin</span>
       </span>
       <span class="envelope__front"><img src="img/sprig-r.webp" alt=""></span>
       <span class="envelope__flap"></span>
-      <span class="envelope__seal">A&amp;K</span>
+      <span class="envelope__seal" aria-hidden="true">
+        <svg viewBox="0 0 120 120">
+          <defs>
+            <radialGradient id="wax" cx="38%" cy="32%" r="75%">
+              <stop offset="0" stop-color="#c98a82"/>
+              <stop offset=".55" stop-color="#a45b54"/>
+              <stop offset="1" stop-color="#7a3e39"/>
+            </radialGradient>
+            <radialGradient id="waxIn" cx="60%" cy="65%" r="70%">
+              <stop offset="0" stop-color="#b56c64"/>
+              <stop offset="1" stop-color="#94514b"/>
+            </radialGradient>
+          </defs>
+          <path d="M112.2 60.0 L112.3 64.6 L110.5 68.9 L107.1 72.6 L105.9 76.7 L104.4 80.7 L102.0 84.3 L100.0 88.0 L97.6 91.6 L96.5 96.5 L93.8 100.3 L89.4 102.0 L84.3 102.0 L79.8 102.5 L76.1 104.2 L72.9 108.3 L69.1 111.7 L64.6 112.3 L60.0 110.7 L55.7 109.5 L51.3 109.5 L47.4 107.0 L43.4 105.7 L39.8 103.4 L35.2 103.0 L30.0 102.8 L25.9 100.7 L23.7 96.3 L23.7 90.5 L21.6 86.9 L17.9 84.3 L14.1 81.4 L11.4 77.7 L11.1 73.1 L10.6 68.7 L9.8 64.4 L9.5 60.0 L11.6 55.8 L13.7 51.8 L13.5 47.5 L12.2 42.6 L11.8 37.5 L13.9 33.4 L18.8 31.2 L23.8 29.6 L26.3 26.3 L28.3 22.3 L30.8 18.2 L34.5 15.9 L38.7 14.3 L42.2 11.2 L46.8 10.6 L51.3 10.6 L55.8 12.1 L60.0 13.7 L64.2 11.6 L68.9 9.5 L73.9 8.2 L77.9 10.8 L80.9 15.2 L84.2 18.1 L87.7 20.5 L91.9 21.9 L95.3 24.7 L98.3 27.9 L101.7 30.8 L105.6 33.7 L107.6 37.8 L106.5 43.1 L105.5 47.8 L105.6 52.0 L109.5 55.7Z" fill="url(#wax)" stroke="#7a3e39" stroke-opacity=".4" stroke-width=".8" stroke-linejoin="round"/>
+          <circle cx="60" cy="60" r="38" fill="url(#waxIn)"/>
+          <circle cx="60" cy="60" r="38" fill="none" stroke="#6f3732" stroke-opacity=".45" stroke-width="2"/>
+          <circle cx="60.8" cy="60.8" r="40" fill="none" stroke="#fff" stroke-opacity=".18" stroke-width="1.2"/>
+          <circle cx="60" cy="60" r="32" fill="none" stroke="#6f3732" stroke-opacity=".35" stroke-width=".8" stroke-dasharray="1.5 3"/>
+          <g font-family="Cormorant Garamond, Georgia, serif" font-style="italic" font-weight="500" text-anchor="middle">
+            <g fill="#fff" fill-opacity=".25" transform="translate(.8 .8)">
+              <text x="43" y="71" font-size="32">A</text><text x="60" y="69" font-size="18">&amp;</text><text x="77" y="71" font-size="32">K</text>
+            </g>
+            <g fill="#66302c" fill-opacity=".9">
+              <text x="43" y="71" font-size="32">A</text><text x="60" y="69" font-size="18">&amp;</text><text x="77" y="71" font-size="32">K</text>
+            </g>
+          </g>
+          <ellipse cx="44" cy="30" rx="14" ry="6" transform="rotate(-25 44 30)" fill="#fff" fill-opacity=".14"/>
+        </svg>
+      </span>
     </button>
     <p class="envelope-hint">Tippe auf das Siegel</p>
   </div>
@@ -116,7 +144,7 @@
       <div class="divider" aria-hidden="true"><svg viewBox="0 0 24 22"><use href="#heart"/></svg></div>
       <div class="frame location">
         <p class="location__address">Dorfstraße 56<br>21640 Neuenkirchen <em>(Altes Land)</em></p>
-        <p class="small">Parkplätze gibt es direkt auf dem Gelände.</p>
+        <p class="small">Parkplätze gibt es direkt auf dem Gelände. Bitte parkt nicht bei der Feuerwehr nebenan, damit sie im Notfall freie Fahrt hat. Danke!</p>
         <a class="btn btn--ghost" target="_blank" rel="noopener"
            href="https://www.google.com/maps/search/?api=1&query=Dorfstra%C3%9Fe+56+21640+Neuenkirchen">
           Route planen
@@ -157,7 +185,7 @@
 
     <!-- ============ Kalender ============ -->
     <section class="section" id="kalender">
-      <h2 class="section-title">Save the Date</h2>
+      <h2 class="section-title">In den Kalender</h2>
       <div class="divider" aria-hidden="true"><svg viewBox="0 0 24 22"><use href="#heart"/></svg></div>
       <div class="frame calendar">
         <p class="calendar__date">Samstag<span>3. Juli 2027</span>ab 15:30 Uhr</p>
@@ -177,12 +205,12 @@
       <div class="witnesses">
         <!-- ✏️ Optional: Foto statt Initialen, kurzer Text, Kontakt -->
         <article class="witness">
-          <div class="witness__avatar" aria-hidden="true">E</div>
+          <div class="witness__avatar" aria-hidden="true">EE</div>
           <h3>Emma Erdmann</h3>
           <p class="small">Trauzeugin</p>
         </article>
         <article class="witness">
-          <div class="witness__avatar" aria-hidden="true">R</div>
+          <div class="witness__avatar" aria-hidden="true">RB</div>
           <h3>Robert Bösling</h3>
           <p class="small">Trauzeuge</p>
         </article>
@@ -212,7 +240,7 @@
         </details>
         <details>
           <summary>Wo kann ich parken?</summary>
-          <p>Direkt auf dem Gelände gibt es genug Parkplätze.</p>
+          <p>Direkt auf dem Gelände gibt es genug Parkplätze. Eine kleine Bitte: Parkt nicht auf dem Gelände der Feuerwehr direkt nebenan, damit sie im Notfall jederzeit freie Fahrt hat. Vielen Dank!</p>
         </details>
         <details>
           <summary>Wo kann ich übernachten?</summary>
