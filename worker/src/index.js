@@ -1,13 +1,14 @@
 // API für die Zusagen zur Hochzeit von Annika & Kevin.
 //   POST /rsvp   { name, attending: "yes" | "no" }
-//   GET  /rsvps  alle Rückmeldungen (Header "Authorization: Bearer <ADMIN_PASSWORD>")
+//   GET  /rsvps       alle Rückmeldungen (Header "Authorization: Bearer <ADMIN_PASSWORD>")
+//   DELETE /rsvps/:id Rückmeldung löschen (ebenfalls mit Passwort)
 // Jede Rückmeldung wird in D1 gespeichert und per E-Mail (Brevo) an das Brautpaar geschickt.
 
 function corsHeaders(request, env) {
   const origin = request.headers.get("Origin") || "";
   const allowed = (env.ALLOWED_ORIGINS || "").split(",").map((s) => s.trim()).filter(Boolean);
   const headers = {
-    "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
+    "Access-Control-Allow-Methods": "GET, POST, DELETE, OPTIONS",
     "Access-Control-Allow-Headers": "Content-Type, Authorization",
     "Access-Control-Max-Age": "86400",
     Vary: "Origin",
@@ -86,12 +87,20 @@ async function safeEqual(a, b) {
   return diff === 0;
 }
 
-async function handleList(request, env, headers) {
+async function isAdmin(request, env) {
   const auth = request.headers.get("Authorization") || "";
   const given = auth.startsWith("Bearer ") ? auth.slice(7) : "";
-  if (!env.ADMIN_PASSWORD || !given || !(await safeEqual(given, env.ADMIN_PASSWORD))) {
-    return json({ error: "Falsches Passwort." }, 401, headers);
-  }
+  return Boolean(env.ADMIN_PASSWORD && given && (await safeEqual(given, env.ADMIN_PASSWORD)));
+}
+
+async function handleDelete(request, env, headers, id) {
+  if (!(await isAdmin(request, env))) return json({ error: "Falsches Passwort." }, 401, headers);
+  const { meta } = await env.DB.prepare("DELETE FROM rsvps WHERE id = ?").bind(id).run();
+  return json({ ok: true, deleted: meta.changes || 0 }, 200, headers);
+}
+
+async function handleList(request, env, headers) {
+  if (!(await isAdmin(request, env))) return json({ error: "Falsches Passwort." }, 401, headers);
   const { results } = await env.DB.prepare(
     "SELECT id, name, attending, created_at FROM rsvps ORDER BY created_at DESC, id DESC"
   ).all();
@@ -108,6 +117,8 @@ export default {
     try {
       if (pathname === "/rsvp" && request.method === "POST") return await handleRsvp(request, env, ctx, headers);
       if (pathname === "/rsvps" && request.method === "GET") return await handleList(request, env, headers);
+      const del = pathname.match(/^\/rsvps\/(\d+)$/);
+      if (del && request.method === "DELETE") return await handleDelete(request, env, headers, Number(del[1]));
       if (pathname === "/") return json({ ok: true, service: "hochzeit-rsvp" }, 200, headers);
       return json({ error: "Nicht gefunden." }, 404, headers);
     } catch (err) {

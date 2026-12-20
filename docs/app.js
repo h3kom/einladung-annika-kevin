@@ -12,7 +12,7 @@
     opened = true;
     screen.classList.add("open");
     document.body.classList.remove("locked");
-    burst(24);
+    burst(16);
     setTimeout(() => screen.remove(), reduceMotion ? 0 : 1800);
   }
 
@@ -25,24 +25,24 @@
     envelope.addEventListener("click", openEnvelope);
   }
 
-  /* ---------- Herzchen ---------- */
-  const heartsBox = document.getElementById("hearts");
-  const glyphs = ["♥", "♡", "❀", "♥"];
+  /* ---------- Fallende Blütenblätter ---------- */
+  const petalBox = document.getElementById("petals");
   function heart() {
     if (reduceMotion) return;
     const el = document.createElement("span");
-    el.textContent = glyphs[Math.floor(Math.random() * glyphs.length)];
+    el.className = "petal" + (Math.random() > 0.65 ? " petal--white" : "");
+    const size = 0.6 + Math.random() * 0.8;
     el.style.left = Math.random() * 100 + "vw";
-    el.style.fontSize = 12 + Math.random() * 22 + "px";
-    el.style.animationDuration = 5 + Math.random() * 5 + "s";
-    el.style.setProperty("--drift", (Math.random() * 120 - 60) + "px");
-    el.style.setProperty("--spin", (Math.random() * 80 - 40) + "deg");
-    if (Math.random() > 0.6) el.style.color = "#c9d8c6";
-    heartsBox.appendChild(el);
+    el.style.width = 14 * size + "px";
+    el.style.height = 18 * size + "px";
+    el.style.animationDuration = 9 + Math.random() * 8 + "s";
+    el.style.setProperty("--sway", (20 + Math.random() * 50) * (Math.random() > 0.5 ? 1 : -1) + "px");
+    el.style.setProperty("--spin", (Math.random() * 540 - 270) + "deg");
+    petalBox.appendChild(el);
     el.addEventListener("animationend", () => el.remove());
   }
-  function burst(n) { for (let i = 0; i < n; i++) setTimeout(heart, i * 90); }
-  setInterval(() => { if (!document.hidden) heart(); }, 2200);
+  function burst(n) { for (let i = 0; i < n; i++) setTimeout(heart, i * 120); }
+  setInterval(() => { if (!document.hidden && petalBox.childElementCount < 14) heart(); }, 1800);
 
   /* ---------- Countdown ---------- */
   const cd = document.getElementById("countdown");
@@ -67,7 +67,7 @@
   tick();
 
   /* ---------- Sanftes Einblenden ---------- */
-  const revealEls = document.querySelectorAll(".page > .section:not(.hero), .footer");
+  const revealEls = document.querySelectorAll(".section, .footer");
   if ("IntersectionObserver" in window && !reduceMotion) {
     const io = new IntersectionObserver((entries) => {
       entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("visible"); io.unobserve(e.target); } });
@@ -158,7 +158,6 @@
 
       const yes = data.attending === "yes";
       const first = data.name.split(/\s+/)[0];
-      document.getElementById("thanksEmoji").textContent = yes ? "🎉" : "💐";
       document.getElementById("thanksTitle").textContent = yes ? `Juhu, ${first}!` : `Danke, ${first}!`;
       document.getElementById("thanksText").textContent = yes
         ? "Wir freuen uns riesig, dass du mit uns feierst!"
@@ -166,7 +165,7 @@
       form.hidden = true;
       thanks.hidden = false;
       thanks.focus();
-      if (yes) burst(30);
+      if (yes) burst(24);
     } catch (err) {
       errorBox.textContent = err instanceof TypeError
         ? "Keine Verbindung. Bitte prüfe dein Internet und versuch es nochmal."
@@ -174,7 +173,7 @@
       errorBox.hidden = false;
     } finally {
       submitBtn.disabled = false;
-      submitBtn.textContent = "Antwort senden 💌";
+      submitBtn.textContent = "Antwort senden";
     }
   });
 

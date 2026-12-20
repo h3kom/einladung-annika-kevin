@@ -8,42 +8,48 @@
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📋</text></svg>">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Parisienne&family=Quicksand:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Pinyon+Script&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <style>
+    .page { max-width: 720px; margin: 0 auto; padding: 0 20px 40px; overflow: visible; }
+    input[type="password"] { font: 1.25rem var(--serif); color: var(--ink); background: transparent; border: 0; border-bottom: 1px solid var(--gold); padding: 8px 2px; width: 100%; }
+    input[type="password"]:focus { outline: none; border-bottom: 2px solid var(--sage); }
     .admin-head { text-align: center; padding: 40px 0 10px; }
-    .admin-head h1 { font-family: var(--script); font-weight: 400; color: var(--rose); font-size: clamp(2.4rem, 7vw, 3.4rem); margin: 0; }
+    .admin-head h1 { font-family: var(--script); font-weight: 400; color: var(--sage); font-size: clamp(2.4rem, 7vw, 3.4rem); margin: 0; }
     .muted { color: var(--muted); }
     .login { max-width: 420px; margin: 30px auto; display: grid; gap: 14px; }
     .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 24px 0; }
-    .stat { background: var(--paper); border: 1px solid var(--line); border-radius: 16px; padding: 16px 8px; text-align: center; box-shadow: var(--shadow); }
-    .stat strong { display: block; font-family: var(--serif); font-size: 2.2rem; color: var(--rose); line-height: 1.1; }
+    .stat { background: var(--paper); border: 1px solid var(--gold-soft); border-radius: 16px; padding: 16px 8px; text-align: center; box-shadow: none; }
+    .stat strong { display: block; font-size: 2.2rem; color: var(--rose); line-height: 1.1; }
     .stat span { font-size: .75rem; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
     .toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; margin-bottom: 14px; }
     .chips { display: flex; gap: 8px; flex-wrap: wrap; }
-    .chips button { font: 500 .9rem var(--sans); border: 1.5px solid var(--line); background: #fff; color: var(--ink); border-radius: 999px; padding: 6px 14px; cursor: pointer; }
-    .chips button[aria-pressed="true"] { border-color: var(--blush-deep); background: #fdeef0; color: var(--rose); }
-    .list { background: var(--paper); border: 1px solid var(--line); border-radius: 18px; box-shadow: var(--shadow); overflow: hidden; }
-    .row { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; padding: 12px 18px; border-bottom: 1px solid var(--line); align-items: center; }
+    .chips button { font: 500 .9rem var(--serif); border: 1.5px solid var(--gold-soft); background: #fff; color: var(--ink); border-radius: 999px; padding: 6px 14px; cursor: pointer; }
+    .chips button[aria-pressed="true"] { border-color: var(--rose-soft); background: #f6e4e0; color: var(--rose); }
+    .list { background: var(--paper); border: 1px solid var(--gold-soft); border-radius: 18px; box-shadow: none; overflow: hidden; }
+    .row { display: grid; grid-template-columns: 1fr auto auto; gap: 4px 12px; padding: 12px 18px; border-bottom: 1px solid var(--gold-soft); align-items: center; }
     .row:last-child { border-bottom: 0; }
     .row__name { font-family: var(--serif); font-size: 1.25rem; font-weight: 600; }
     .row__time { grid-column: 1 / -1; font-size: .8rem; color: var(--muted); }
     .tag { display: inline-block; border-radius: 999px; padding: 3px 12px; font-size: .85rem; font-weight: 600; white-space: nowrap; }
-    .tag--yes { background: #e6efe2; color: var(--sage-deep); }
+    .tag--yes { background: #e6efe2; color: var(--sage); }
     .tag--no { background: #fdecee; color: #a2434f; }
+    .del { font: 500 .9rem var(--serif); border: 1px solid var(--gold-soft); background: transparent; color: var(--muted); border-radius: 999px; padding: 4px 12px; cursor: pointer; }
+    .del:hover { color: #9c3f3a; border-color: #d8aaa2; }
+    .del.confirm { background: #9c3f3a; color: #fff; border-color: #9c3f3a; }
     .empty { text-align: center; padding: 30px; color: var(--muted); }
     .btn-small { padding: 8px 18px; font-size: .9rem; }
     .note { font-size: .85rem; color: var(--muted); text-align: center; margin-top: 14px; }
   </style>
 </head>
-<body>
+<body class="paper">
   <main class="page">
     <header class="admin-head">
       <h1>Übersicht</h1>
       <p class="muted">Alle Rückmeldungen auf einen Blick</p>
     </header>
 
-    <form class="card login" id="login">
+    <form class="frame login" id="login">
       <div class="field">
         <label for="pw">Passwort</label>
         <input id="pw" type="password" autocomplete="current-password" required>
@@ -72,7 +78,7 @@
       </div>
 
       <div class="list" id="list"></div>
-      <p class="note">Hat jemand mehrmals geantwortet, zählt die neueste Antwort.</p>
+      <p class="note">Hat jemand mehrmals geantwortet, zählt die neueste Antwort. „Löschen“ entfernt alle Antworten dieser Person.</p>
     </section>
   </main>
 
@@ -109,6 +115,7 @@
         <div class="row">
           <span class="row__name">${esc(r.name)}</span>
           <span class="tag ${r.attending ? "tag--yes" : "tag--no"}">${r.attending ? "kommt" : "kommt nicht"}</span>
+          <button type="button" class="del" data-key="${esc(key(r.name))}">Löschen</button>
           <span class="row__time">${when(r.created_at)}</span>
         </div>`).join("") : '<div class="empty">Noch keine Rückmeldungen ♡</div>';
     }
@@ -135,6 +142,29 @@
       document.querySelectorAll("[data-filter]").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
       render();
     }));
+    $("list").addEventListener("click", async (e) => {
+      const btn = e.target.closest(".del");
+      if (!btn) return;
+      if (!btn.classList.contains("confirm")) {
+        btn.classList.add("confirm");
+        btn.textContent = "Wirklich?";
+        setTimeout(() => { btn.classList.remove("confirm"); btn.textContent = "Löschen"; }, 4000);
+        return;
+      }
+      btn.disabled = true;
+      // Alle Antworten dieser Person löschen (auch ältere, falls sie mehrmals geantwortet hat)
+      const ids = all.filter((r) => key(r.name) === btn.dataset.key).map((r) => r.id);
+      try {
+        for (const id of ids) {
+          const res = await fetch(API + "/rsvps/" + id, { method: "DELETE", headers: { Authorization: "Bearer " + pw } });
+          if (!res.ok) throw new Error((await res.json().catch(() => ({}))).error || "Löschen fehlgeschlagen.");
+        }
+        await load();
+      } catch (err) {
+        btn.disabled = false;
+        btn.textContent = err.message;
+      }
+    });
     $("csv").addEventListener("click", () => {
       const cell = (v) => `"${String(v ?? "").replace(/"/g, '""')}"`;
       const lines = [["Name", "Antwort", "Zeitpunkt"].map(cell).join(";")]
