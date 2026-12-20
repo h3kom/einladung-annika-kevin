@@ -237,7 +237,7 @@ em { font-style: italic; }
 
 .timeline p.timeline__note {
   display: block; margin: 8px auto 0; max-width: 340px; padding: 6px 14px;
-  font-style: italic; color: var(--rose); border: 1px solid var(--rose-soft); border-radius: 999px;
+  font-style: italic; color: var(--rose); border: 1px solid var(--rose-soft); border-radius: 14px; background: #fbf3ef;
 }
 
 /* ---------- Ort ---------- */
