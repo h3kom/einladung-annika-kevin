@@ -60,7 +60,7 @@
 
     <section id="dashboard" hidden>
       <div class="stats">
-        <div class="stat"><strong id="sYes">0</strong><span>Zusagen</span></div>
+        <div class="stat"><strong id="sYes">0</strong><span>Kommen</span></div>
         <div class="stat"><strong id="sNo">0</strong><span>Absagen</span></div>
         <div class="stat"><strong id="sAll">0</strong><span>Antworten</span></div>
       </div>
@@ -116,7 +116,7 @@
           <span class="row__name">${esc(r.name)}</span>
           <span class="tag ${r.attending ? "tag--yes" : "tag--no"}">${r.attending ? "kommt" : "kommt nicht"}</span>
           <button type="button" class="del" data-key="${esc(key(r.name))}">Löschen</button>
-          <span class="row__time">${when(r.created_at)}</span>
+          <span class="row__time">${r.party ? "Begleitung von " + esc(r.party) + " · " : ""}${when(r.created_at)}</span>
         </div>`).join("") : '<div class="empty">Noch keine Rückmeldungen ♡</div>';
     }
 
@@ -167,8 +167,8 @@
     });
     $("csv").addEventListener("click", () => {
       const cell = (v) => `"${String(v ?? "").replace(/"/g, '""')}"`;
-      const lines = [["Name", "Antwort", "Zeitpunkt"].map(cell).join(";")]
-        .concat(latest.map((r) => [r.name, r.attending ? "kommt" : "kommt nicht", when(r.created_at)].map(cell).join(";")));
+      const lines = [["Name", "Antwort", "Begleitung von", "Zeitpunkt"].map(cell).join(";")]
+        .concat(latest.map((r) => [r.name, r.attending ? "kommt" : "kommt nicht", r.party || "", when(r.created_at)].map(cell).join(";")));
       const url = URL.createObjectURL(new Blob(["\ufeff" + lines.join("\r\n")], { type: "text/csv;charset=utf-8" }));
       const a = Object.assign(document.createElement("a"), { href: url, download: "rueckmeldungen.csv" });
       document.body.appendChild(a); a.click(); a.remove();

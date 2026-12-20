@@ -1,5 +1,5 @@
 // API für die Zusagen zur Hochzeit von Annika & Kevin.
-//   POST /rsvp   { name, attending: "yes" | "no" }
+//   POST /rsvp   { name, attending: "yes" | "no", companions: ["Name", ...] }
 //   GET  /rsvps       alle Rückmeldungen (Header "Authorization: Bearer <ADMIN_PASSWORD>")
 //   DELETE /rsvps/:id Rückmeldung löschen (ebenfalls mit Passwort)
 // Jede Rückmeldung wird in D1 gespeichert und per E-Mail (Brevo) an das Brautpaar geschickt.
@@ -27,16 +27,20 @@ function json(data, status, headers) {
 const escapeHtml = (s) =>
   String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 
-async function sendMail(env, name, attending) {
+async function sendMail(env, name, attending, companions) {
   if (!env.BREVO_API_KEY || !env.NOTIFY_EMAIL || !env.MAIL_FROM) {
     console.log("E-Mail übersprungen: BREVO_API_KEY, NOTIFY_EMAIL oder MAIL_FROM fehlt");
     return;
   }
-  const subject = attending ? `💌 Zusage von ${name}` : `Absage von ${name}`;
+  const all = [name, ...companions];
+  const subject = attending
+    ? `💌 Zusage: ${all.join(", ")} (${all.length} ${all.length === 1 ? "Person" : "Personen"})`
+    : `Absage von ${name}`;
   const html = `
     <div style="font-family:Georgia,serif;color:#4a3b3d;font-size:17px;line-height:1.5">
       <p style="font-size:22px;margin:0 0 8px">${attending ? "🥰" : "💐"} <strong>${escapeHtml(name)}</strong></p>
       <p style="margin:0">${attending ? "kommt zu eurer Hochzeit!" : "kann leider nicht kommen."}</p>
+      ${companions.length ? `<p style="margin:12px 0 4px">Begleitung:</p><ul style="margin:0">${companions.map((c) => `<li>${escapeHtml(c)}</li>`).join("")}</ul>` : ""}
     </div>`;
   const res = await fetch("https://api.brevo.com/v3/smtp/email", {
     method: "POST",
@@ -67,9 +71,17 @@ async function handleRsvp(request, env, ctx, headers) {
     return json({ error: "Bitte sag uns, ob du kommst." }, 400, headers);
   }
   const attending = body.attending === "yes";
+  const companions = attending && Array.isArray(body.companions)
+    ? body.companions.map((c) => String(c ?? "").replace(/\s+/g, " ").trim().slice(0, 150)).filter((c) => c.length >= 2).slice(0, 15)
+    : [];
 
-  await env.DB.prepare("INSERT INTO rsvps (name, attending) VALUES (?, ?)").bind(name, attending ? 1 : 0).run();
-  ctx.waitUntil(sendMail(env, name, attending).catch((e) => console.error("Mail fehlgeschlagen", e)));
+  await env.DB.batch([
+    env.DB.prepare("INSERT INTO rsvps (name, attending, party) VALUES (?, ?, NULL)").bind(name, attending ? 1 : 0),
+    ...companions.map((c) =>
+      env.DB.prepare("INSERT INTO rsvps (name, attending, party) VALUES (?, 1, ?)").bind(c, name)
+    ),
+  ]);
+  ctx.waitUntil(sendMail(env, name, attending, companions).catch((e) => console.error("Mail fehlgeschlagen", e)));
 
   return json({ ok: true }, 200, headers);
 }
@@ -102,7 +114,7 @@ async function handleDelete(request, env, headers, id) {
 async function handleList(request, env, headers) {
   if (!(await isAdmin(request, env))) return json({ error: "Falsches Passwort." }, 401, headers);
   const { results } = await env.DB.prepare(
-    "SELECT id, name, attending, created_at FROM rsvps ORDER BY created_at DESC, id DESC"
+    "SELECT id, name, attending, party, created_at FROM rsvps ORDER BY created_at DESC, id DESC"
   ).all();
   return json({ rsvps: results.map((r) => ({ ...r, attending: Boolean(r.attending) })) }, 200, headers);
 }

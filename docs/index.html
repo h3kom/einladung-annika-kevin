@@ -163,13 +163,18 @@
         <div class="field">
           <label for="name">Dein Name</label>
           <input id="name" name="name" type="text" autocomplete="name" required maxlength="150" placeholder="Vor- und Nachname">
-          <span class="small">Ihr kommt zu zweit oder mit Kindern? Tragt gern alle Namen ein.</span>
         </div>
         <fieldset class="field choice">
           <legend>Kommst du?</legend>
           <label class="pill"><input type="radio" name="attending" value="yes" required><span>Ja, ich bin dabei</span></label>
           <label class="pill pill--no"><input type="radio" name="attending" value="no"><span>Leider nein</span></label>
         </fieldset>
+        <div class="companions" id="companions" hidden>
+          <div id="companionList" class="companion-list"></div>
+          <button type="button" class="add-person" id="addPerson">
+            <span class="add-person__icon" aria-hidden="true">+</span> Begleitperson hinzufügen
+          </button>
+        </div>
         <div class="hp" aria-hidden="true"><label>Bitte leer lassen <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
         <p class="form-error" id="formError" role="alert" hidden></p>
         <button class="btn btn--wide" type="submit" id="submitBtn">Antwort senden</button>
@@ -201,7 +206,7 @@
     <section class="section" id="trauzeugen">
       <h2 class="section-title">Unsere Trauzeugen</h2>
       <div class="divider" aria-hidden="true"><svg viewBox="0 0 24 22"><use href="#heart"/></svg></div>
-      <p class="section-sub">Fragen, Ideen oder eine Überraschung geplant?<br>Emma und Robert helfen euch gern.</p>
+      <p class="section-sub">Fragen, Ideen oder eine Überraschung geplant?<br>Emma und Robert helfen euch gern.<br><em>Ihre Telefonnummern bekommt ihr von Annika und Kevin.</em></p>
       <div class="witnesses">
         <!-- ✏️ Optional: Foto statt Initialen, kurzer Text, Kontakt -->
         <article class="witness">

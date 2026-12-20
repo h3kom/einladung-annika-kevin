@@ -117,8 +117,28 @@
   const submitBtn = document.getElementById("submitBtn");
   const thanks = document.getElementById("thanks");
 
+  const companions = document.getElementById("companions");
+  const companionList = document.getElementById("companionList");
+  let companionCount = 0;
+
+  function addCompanion() {
+    companionCount++;
+    const row = document.createElement("div");
+    row.className = "companion";
+    const id = "companion-" + companionCount;
+    row.innerHTML = `
+      <label for="${id}">Begleitperson</label>
+      <input id="${id}" type="text" maxlength="150" placeholder="Vor- und Nachname" autocomplete="off">
+      <button type="button" class="companion__remove" aria-label="Begleitperson entfernen">×</button>`;
+    row.querySelector(".companion__remove").addEventListener("click", () => row.remove());
+    companionList.appendChild(row);
+    row.querySelector("input").focus();
+  }
+  document.getElementById("addPerson").addEventListener("click", addCompanion);
+
   form.querySelectorAll('input[name="attending"]').forEach((r) =>
     r.addEventListener("change", () => {
+      companions.hidden = form.querySelector('input[name="attending"]:checked').value !== "yes";
       form.querySelector(".choice").classList.remove("invalid");
       if (r.value === "yes" && r.checked) burst(8);
     })
@@ -145,6 +165,10 @@
       return;
     }
 
+    data.companions = data.attending === "yes"
+      ? [...companionList.querySelectorAll("input")].map((i) => i.value.trim()).filter(Boolean)
+      : [];
+
     submitBtn.disabled = true;
     submitBtn.textContent = "Wird gesendet …";
     try {
@@ -159,8 +183,11 @@
       const yes = data.attending === "yes";
       const first = data.name.split(/\s+/)[0];
       document.getElementById("thanksTitle").textContent = yes ? `Juhu, ${first}!` : `Danke, ${first}!`;
+      const others = data.companions.map((n) => n.split(/\s+/)[0]);
       document.getElementById("thanksText").textContent = yes
-        ? "Wir freuen uns riesig, dass du mit uns feierst!"
+        ? (others.length
+            ? `Wir freuen uns riesig, dass ihr mit uns feiert: du und ${others.length > 1 ? others.slice(0, -1).join(", ") + " und " + others[others.length - 1] : others[0]}!`
+            : "Wir freuen uns riesig, dass du mit uns feierst!")
         : "Schade, dass du nicht dabei sein kannst. Wir denken an dich!";
       form.hidden = true;
       thanks.hidden = false;

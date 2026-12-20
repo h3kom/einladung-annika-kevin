@@ -272,6 +272,29 @@ input[type="text"]:focus { outline: none; border-bottom: 2px solid var(--sage); 
 .pill input:focus-visible + span { outline: 2px solid var(--gold); outline-offset: 3px; }
 .choice.invalid .pill span { border-color: var(--rose); }
 
+.companions { display: grid; gap: 14px; }
+.companion-list { display: grid; gap: 14px; }
+.companion { display: grid; grid-template-columns: 1fr auto; gap: 10px; align-items: end; animation: fadeUp .35s ease; }
+.companion label { grid-column: 1 / -1; font-size: .85rem; letter-spacing: .15em; text-transform: uppercase; color: var(--sage); }
+.companion__remove {
+  width: 36px; height: 36px; border-radius: 50%;
+  border: 1px solid var(--gold-soft); background: transparent; color: var(--muted);
+  font: 1.3rem var(--serif); line-height: 1; cursor: pointer;
+}
+.companion__remove:hover { color: #a2524b; border-color: #e7b0a9; }
+.add-person {
+  display: inline-flex; align-items: center; gap: 10px; justify-self: start;
+  font: 1.15rem var(--serif); color: var(--sage);
+  background: transparent; border: 0; padding: 4px 0; cursor: pointer;
+}
+.add-person__icon {
+  width: 36px; height: 36px; border-radius: 50%;
+  display: grid; place-items: center;
+  background: #3f9d4e; color: #fff; font-size: 1.6rem; line-height: 1;
+  box-shadow: 0 4px 10px rgba(63, 157, 78, .3);
+  transition: transform .2s;
+}
+.add-person:hover .add-person__icon { transform: scale(1.08) rotate(90deg); }
 .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 .form-error { margin: 0; color: #9c3f3a; font-style: italic; text-align: center; }
 
