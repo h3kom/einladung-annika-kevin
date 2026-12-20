@@ -207,14 +207,10 @@ em { font-style: italic; }
   outline-offset: -8px;
 }
 
-/* ---------- Fotos abwechselnd links und rechts ---------- */
-.photo { margin: 20px auto 0; max-width: 1100px; padding: 0 16px; display: flex; }
-.photo--left { justify-content: flex-start; }
-.photo--right { justify-content: flex-end; }
-.photo img { width: min(600px, 82%); height: auto; display: block; }
-.photo--left img { transform: rotate(-1.5deg); }
-.photo--right img { transform: rotate(1.5deg); }
-.photo img[src*="ringtraeger"] { width: min(380px, 62%); }
+/* ---------- Fotos zwischen den Abschnitten ---------- */
+.photo { margin: 24px auto 0; padding: 0 16px; display: flex; justify-content: center; }
+.photo img { width: min(380px, 72%); height: auto; display: block; }
+.photo img[src*="ringtraeger"] { width: min(260px, 52%); }
 
 /* ---------- Ablauf ---------- */
 .timeline { list-style: none; padding: 0; margin: 20px auto 0; max-width: 420px; position: relative; }
