@@ -4,7 +4,7 @@ compatibility_date = "2026-12-01"
 
 [vars]
 # Seiten, die die API benutzen dürfen (kommagetrennt)
-ALLOWED_ORIGINS = "https://annika-wird-koch.de,https://www.annika-wird-koch.de,https://h3kom.github.io,http://localhost:8080"
+ALLOWED_ORIGINS = "https://annika-wird-koch.de,https://www.annika-wird-koch.de,http://annika-wird-koch.de,http://www.annika-wird-koch.de,https://h3kom.github.io,http://localhost:8080"
 
 
 
