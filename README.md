@@ -3,7 +3,7 @@
 Einladungsseite mit Briefumschlag, Countdown, Tagesablauf, Kalender-Eintrag, Trauzeugen und Online-Zusage.
 
 - **Seite:** `docs/` wird über GitHub Pages veröffentlicht:
-  https://h3kom.github.io/einladung-annika-kevin/
+  https://annika-wird-koch.de/
 - **Übersicht aller Rückmeldungen:** `…/uebersicht.html` (Passwort-geschützt)
 - **API:** `worker/` ist ein Cloudflare Worker mit D1-Datenbank. Jede Zu- oder Absage wird gespeichert
   und per E-Mail (Brevo) an das Brautpaar geschickt.
